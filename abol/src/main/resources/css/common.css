@@ -1,0 +1,1076 @@
+/* ============================================
+   ABOL - COMMON STYLES
+   Single source of truth for colors, buttons,
+   inputs, text areas, dropdowns, date pickers,
+   checkboxes, scrollbars, and dialogs.
+============================================ */
+
+
+/* ============================================
+   1. ROOT COLORS & CONTROL TOKENS
+============================================ */
+
+.root {
+    -fx-color-1: #142D4E;
+    -fx-color-2: #2563EB;
+    -fx-color-3: #26374A;
+    -fx-color-4: #64748B;
+    -fx-color-5: #DDE9FF;
+    -fx-color-6: #E8F0FF;
+
+    -fx-control-bg: #FFFFFF;
+    -fx-control-bg-muted: #F8FAFC;
+    -fx-control-bg-hover: #F1F5F9;
+    -fx-control-border: #CBD5E1;
+    -fx-control-border-hover: #94A3B8;
+    -fx-control-border-focus: #2563EB;
+    -fx-control-prompt: #94A3B8;
+    -fx-danger-color: #DC2626;
+    -fx-danger-border: #FCA5A5;
+    -fx-danger-bg-hover: #FEF2F2;
+}
+
+
+/* ============================================
+   2. COMMON HEADINGS AND TEXT
+============================================ */
+
+.common-heading {
+    -fx-text-fill: -fx-color-1;
+}
+
+.common-text {
+    -fx-text-fill: -fx-color-4;
+}
+
+.common-heading-light {
+    -fx-text-fill: -fx-color-6;
+}
+
+.common-text-light {
+    -fx-text-fill: -fx-color-6;
+}
+
+
+/* ============================================
+   3. COMMON LOGO
+============================================ */
+
+.common-logo {
+    -fx-alignment: center;
+}
+
+.common-logo-text {
+    -fx-text-fill: -fx-color-1;
+}
+
+
+/* ============================================
+   4. COMMON LABELS
+============================================ */
+
+.common-label {
+    -fx-text-fill: -fx-color-3;
+}
+
+
+/* ============================================
+   5. UNIFIED TEXT FIELDS & PASSWORD FIELDS
+============================================ */
+
+.text-field,
+.password-field,
+.common-input {
+    -fx-background-color: -fx-control-bg;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10px;
+    -fx-border-color: -fx-control-border;
+    -fx-border-width: 1px;
+    -fx-border-insets: 0;
+    -fx-border-radius: 10px;
+    -fx-padding: 8px 14px;
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-text-fill: -fx-color-1;
+    -fx-prompt-text-fill: -fx-control-prompt;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.text-field:hover,
+.password-field:hover,
+.common-input:hover {
+    -fx-border-color: -fx-control-border-hover;
+}
+
+.text-field:focused,
+.password-field:focused,
+.common-input:focused {
+    -fx-background-color: -fx-control-bg;
+    -fx-border-color: -fx-control-border-focus;
+}
+
+.text-field:disabled,
+.password-field:disabled,
+.common-input:disabled {
+    -fx-background-color: -fx-control-bg-hover;
+    -fx-text-fill: -fx-color-4;
+    -fx-opacity: 0.85;
+}
+
+
+/* ============================================
+   6. UNIFIED TEXT AREAS
+============================================ */
+
+.text-area,
+.common-text-area {
+    -fx-background-color: -fx-control-bg;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10px;
+    -fx-border-color: -fx-control-border;
+    -fx-border-width: 1px;
+    -fx-border-insets: 0;
+    -fx-border-radius: 10px;
+    -fx-padding: 0;
+    -fx-text-fill: -fx-color-1;
+    -fx-prompt-text-fill: -fx-control-prompt;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.text-area:hover,
+.common-text-area:hover {
+    -fx-border-color: -fx-control-border-hover;
+}
+
+.text-area:focused,
+.common-text-area:focused {
+    -fx-border-color: -fx-control-border-focus;
+}
+
+.text-area .content,
+.common-text-area .content {
+    -fx-background-color: -fx-control-bg;
+    -fx-background-radius: 9px;
+    -fx-padding: 10px 12px;
+}
+
+.text-area:disabled,
+.common-text-area:disabled,
+.text-area:disabled .content,
+.common-text-area:disabled .content {
+    -fx-background-color: -fx-control-bg-hover;
+    -fx-text-fill: -fx-color-4;
+    -fx-opacity: 0.9;
+}
+
+.text-area .text,
+.common-text-area .text {
+    -fx-fill: -fx-color-1;
+}
+
+.text-area .scroll-pane,
+.common-text-area .scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background-radius: 9px;
+}
+
+.text-area .scroll-pane .viewport,
+.common-text-area .scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+
+/* ============================================
+   7. UNIFIED BUTTONS
+============================================ */
+
+.primary-button {
+    -fx-background-color: -fx-color-2;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10px;
+    -fx-border-color: -fx-color-2;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-text-fill: white;
+    -fx-padding: 8px 16px;
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: derive(-fx-color-2, -10%);
+    -fx-border-color: derive(-fx-color-2, -10%);
+}
+
+.primary-button:pressed {
+    -fx-background-color: -fx-color-1;
+    -fx-border-color: -fx-color-1;
+}
+
+.primary-button:disabled {
+    -fx-opacity: 0.55;
+    -fx-cursor: default;
+}
+
+.primary-button .ikonli-font-icon,
+.primary-button:hover .ikonli-font-icon,
+.primary-button:pressed .ikonli-font-icon {
+    -fx-icon-color: white;
+}
+
+.secondary-button {
+    -fx-background-color: -fx-control-bg;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10px;
+    -fx-border-color: -fx-control-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-text-fill: -fx-color-3;
+    -fx-padding: 8px 16px;
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: -fx-color-6;
+    -fx-border-color: -fx-color-2;
+    -fx-text-fill: -fx-color-1;
+}
+
+.secondary-button:pressed {
+    -fx-background-color: -fx-color-5;
+    -fx-border-color: -fx-color-2;
+    -fx-text-fill: -fx-color-1;
+}
+
+.secondary-button:disabled {
+    -fx-opacity: 0.55;
+    -fx-cursor: default;
+}
+
+.back-link {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 4px 2px;
+    -fx-text-fill: -fx-color-2;
+    -fx-underline: false;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.back-link .ikonli-font-icon,
+.back-link-icon {
+    -fx-icon-color: -fx-color-2;
+}
+
+.back-link:hover {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-color-1;
+    -fx-underline: true;
+}
+
+.back-link:hover .ikonli-font-icon,
+.back-link:hover .back-link-icon {
+    -fx-icon-color: -fx-color-1;
+}
+
+.back-link:pressed {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-color-1;
+}
+
+.danger-outline-button {
+    -fx-background-color: -fx-control-bg;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10px;
+    -fx-border-color: -fx-danger-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-text-fill: -fx-danger-color;
+    -fx-padding: 8px 16px;
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-cursor: hand;
+}
+
+.danger-outline-button:hover {
+    -fx-background-color: -fx-danger-bg-hover;
+    -fx-border-color: -fx-danger-color;
+}
+
+.danger-outline-button:pressed {
+    -fx-background-color: #FEE2E2;
+    -fx-border-color: -fx-danger-color;
+}
+
+.danger-outline-button:disabled {
+    -fx-opacity: 0.55;
+    -fx-cursor: default;
+}
+
+
+/* ============================================
+   8. PASSWORD VISIBILITY BUTTONS
+============================================ */
+
+.password-toggle {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 5px;
+    -fx-cursor: hand;
+}
+
+.password-toggle .ikonli-font-icon {
+    -fx-icon-color: -fx-color-2;
+}
+
+.password-toggle:hover .ikonli-font-icon {
+    -fx-icon-color: derive(-fx-color-1, 50%);
+}
+
+.password-toggle:pressed .ikonli-font-icon {
+    -fx-icon-color: -fx-color-1;
+}
+
+
+/* ============================================
+   9. COMMON CHECKBOXES
+============================================ */
+
+.common-checkbox {
+    -fx-text-fill: -fx-color-3;
+    -fx-cursor: hand;
+}
+
+.common-checkbox .box {
+    -fx-background-color: -fx-control-bg;
+    -fx-border-color: -fx-control-border-hover;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 3px;
+}
+
+.common-checkbox:hover .box {
+    -fx-border-color: -fx-color-2;
+}
+
+.common-checkbox:selected .box {
+    -fx-background-color: -fx-color-2;
+    -fx-border-color: -fx-color-2;
+}
+
+.common-checkbox:selected .mark {
+    -fx-background-color: white;
+}
+
+
+/* ============================================
+   10. COMMON LINKS
+============================================ */
+
+.common-link {
+    -fx-text-fill: -fx-color-2;
+    -fx-border-color: transparent;
+    -fx-underline: false;
+    -fx-cursor: hand;
+}
+
+.common-link:hover {
+    -fx-text-fill: -fx-color-1;
+    -fx-underline: true;
+}
+
+
+/* ============================================
+   11. COMMON ERROR MESSAGE
+============================================ */
+
+.error-message {
+    -fx-text-fill: -fx-danger-color;
+    -fx-padding: 4px 0 4px 0;
+    -fx-min-height: 22px;
+    -fx-pref-height: 22px;
+}
+
+
+/* ============================================
+   12. UNIFIED COMBOBOX / DROPDOWN
+============================================ */
+
+.combo-box-base,
+.combo-box,
+.common-combo {
+    -fx-background-color: -fx-control-bg;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10px;
+    -fx-border-color: -fx-control-border;
+    -fx-border-width: 1px;
+    -fx-border-insets: 0;
+    -fx-border-radius: 10px;
+    -fx-padding: 0 8px 0 12px;
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.combo-box-base:hover,
+.combo-box:hover,
+.common-combo:hover {
+    -fx-border-color: -fx-control-border-hover;
+}
+
+.combo-box-base:focused,
+.combo-box-base:showing,
+.combo-box:focused,
+.common-combo:focused {
+    -fx-background-color: -fx-control-bg;
+    -fx-border-color: -fx-control-border-focus;
+}
+
+.combo-box-base:disabled,
+.combo-box:disabled,
+.common-combo:disabled {
+    -fx-background-color: -fx-control-bg-hover;
+    -fx-opacity: 0.85;
+    -fx-cursor: default;
+}
+
+/* Editable ComboBox Inner Text Field (no double border) */
+.combo-box-base > .text-field,
+.combo-box > .text-field,
+.common-combo > .text-field {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-min-height: 0;
+    -fx-padding: 8px 4px 8px 0;
+    -fx-text-fill: -fx-color-1;
+    -fx-prompt-text-fill: -fx-control-prompt;
+}
+
+.combo-box-base > .text-field:hover,
+.combo-box-base > .text-field:focused,
+.common-combo > .text-field:hover,
+.common-combo > .text-field:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+/* ComboBox Arrow Button */
+.combo-box-base .arrow-button,
+.common-combo .arrow-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0 6px 0 6px;
+}
+
+.combo-box-base .arrow,
+.common-combo .arrow {
+    -fx-background-color: -fx-color-2;
+}
+
+/* ComboBox Selected Value Cell */
+.combo-box-base > .list-cell,
+.common-combo .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -fx-color-1;
+    -fx-padding: 6px 4px 6px 0;
+}
+
+.combo-box-base:editable > .text-field {
+    -fx-prompt-text-fill: -fx-control-prompt;
+}
+
+.combo-box-base > .list-cell:empty {
+    -fx-text-fill: -fx-control-prompt;
+}
+
+
+/* ============================================
+   13. COMBOBOX DROPDOWN POPUP
+============================================ */
+
+.combo-box-popup > .list-view {
+    -fx-background-color: -fx-control-bg;
+    -fx-background-radius: 10px;
+    -fx-border-color: -fx-control-border;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-padding: 6px;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.12), 18, 0.1, 0, 6);
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell {
+    -fx-background-color: transparent;
+    -fx-background-radius: 7px;
+    -fx-padding: 9px 12px;
+    -fx-text-fill: -fx-color-1;
+    -fx-cursor: hand;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:hover {
+    -fx-background-color: -fx-color-6;
+    -fx-text-fill: -fx-color-2;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:selected {
+    -fx-background-color: -fx-color-5;
+    -fx-text-fill: -fx-color-1;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:selected:hover {
+    -fx-background-color: -fx-color-6;
+    -fx-text-fill: -fx-color-2;
+}
+
+
+/* ============================================
+   14. UNIFIED DATE PICKER
+============================================ */
+
+.date-picker,
+.profile-date-picker {
+    -fx-background-color: -fx-control-bg;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10px;
+    -fx-border-color: -fx-control-border;
+    -fx-border-width: 1px;
+    -fx-border-insets: 0;
+    -fx-border-radius: 10px;
+    -fx-padding: 0;
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.date-picker:hover,
+.profile-date-picker:hover {
+    -fx-border-color: -fx-control-border-hover;
+}
+
+.date-picker:focused,
+.date-picker:showing,
+.profile-date-picker:focused,
+.profile-date-picker:showing {
+    -fx-border-color: -fx-control-border-focus;
+}
+
+/* DatePicker Inner Text Field (no double border) */
+.date-picker > .text-field,
+.profile-date-picker > .text-field {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-min-height: 0;
+    -fx-padding: 8px 6px 8px 14px;
+    -fx-text-fill: -fx-color-1;
+    -fx-prompt-text-fill: -fx-control-prompt;
+}
+
+.date-picker > .text-field:hover,
+.date-picker > .text-field:focused,
+.profile-date-picker > .text-field:hover,
+.profile-date-picker > .text-field:focused {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.date-picker .arrow-button,
+.profile-date-picker .arrow-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-radius: 0 10px 10px 0;
+    -fx-padding: 0 12px 0 8px;
+    -fx-cursor: hand;
+}
+
+.date-picker .arrow-button .arrow,
+.profile-date-picker .arrow-button .arrow {
+    -fx-background-color: -fx-color-2;
+}
+
+
+/* ============================================
+   15. DATE PICKER CALENDAR POPUP
+============================================ */
+
+.date-picker-popup {
+    -fx-background-color: -fx-control-bg;
+    -fx-background-radius: 12px;
+    -fx-border-color: -fx-control-border;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.14), 20, 0.1, 0, 8);
+}
+
+.date-picker-popup .month-year-pane {
+    -fx-background-color: -fx-control-bg-muted;
+    -fx-border-color: #E8EDF4;
+    -fx-border-width: 1px 1px 0 1px;
+    -fx-background-radius: 8px 8px 0 0;
+    -fx-border-radius: 8px 8px 0 0;
+    -fx-padding: 6px;
+}
+
+.date-picker-popup .month-year-pane .label {
+    -fx-text-fill: -fx-color-1;
+}
+
+.date-picker-popup .left-button,
+.date-picker-popup .right-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.date-picker-popup .left-button:hover,
+.date-picker-popup .right-button:hover {
+    -fx-background-color: -fx-color-6;
+}
+
+.date-picker-popup .calendar-grid {
+    -fx-background-color: -fx-control-bg;
+    -fx-border-color: #E8EDF4;
+    -fx-border-width: 1px;
+    -fx-background-radius: 0 0 8px 8px;
+    -fx-border-radius: 0 0 8px 8px;
+}
+
+.date-picker-popup .day-name-cell {
+    -fx-text-fill: -fx-color-2;
+}
+
+.date-picker-popup .day-cell {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6px;
+    -fx-text-fill: -fx-color-1;
+    -fx-cursor: hand;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: -fx-color-6;
+    -fx-text-fill: -fx-color-2;
+}
+
+.date-picker-popup .selected {
+    -fx-background-color: -fx-color-2;
+    -fx-text-fill: white;
+}
+
+.date-picker-popup .today {
+    -fx-border-color: -fx-color-2;
+    -fx-border-radius: 6px;
+}
+
+.date-picker-popup .previous-month,
+.date-picker-popup .next-month {
+    -fx-text-fill: #B8C2D0;
+}
+
+
+/* ============================================
+   16. COMMON SCROLL PANE
+============================================ */
+
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane > .corner {
+    -fx-background-color: transparent;
+}
+
+
+/* ============================================
+   17. COMMON VERTICAL SCROLLBAR
+============================================ */
+
+.scroll-pane .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 9px;
+    -fx-min-width: 9px;
+    -fx-max-width: 9px;
+    -fx-padding: 2px;
+}
+
+.scroll-pane .scroll-bar:vertical .track,
+.scroll-pane .scroll-bar:vertical .track-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane .scroll-bar:vertical .thumb {
+    -fx-background-color: -fx-color-2;
+    -fx-background-radius: 7px;
+    -fx-background-insets: 0;
+}
+
+.scroll-pane .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #1D4ED8;
+}
+
+.scroll-pane .scroll-bar:vertical .thumb:pressed {
+    -fx-background-color: -fx-color-1;
+}
+
+.scroll-pane .scroll-bar:vertical .increment-button,
+.scroll-pane .scroll-bar:vertical .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-pref-height: 0;
+    -fx-min-height: 0;
+    -fx-max-height: 0;
+}
+
+.scroll-pane .scroll-bar:vertical .increment-arrow,
+.scroll-pane .scroll-bar:vertical .decrement-arrow {
+    -fx-background-color: transparent;
+    -fx-shape: "";
+    -fx-padding: 0;
+}
+
+
+/* ============================================
+   18. COMMON HORIZONTAL SCROLLBAR
+============================================ */
+
+.scroll-pane .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-pref-height: 9px;
+    -fx-min-height: 9px;
+    -fx-max-height: 9px;
+}
+
+.scroll-pane .scroll-bar:horizontal .track {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane .scroll-bar:horizontal .thumb {
+    -fx-background-color: -fx-color-2;
+    -fx-background-radius: 7px;
+}
+
+
+/* ============================================
+   19. SHARED DIALOGS, ALERTS & COMBO EDITOR PROMPT
+============================================ */
+
+.abol-dialog {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-border-color: #E8EDF4;
+    -fx-border-width: 1px;
+    -fx-padding: 0;
+}
+
+.abol-dialog > .header-panel {
+    -fx-background-color: #F8FAFC;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent transparent #E8EDF4 transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-padding: 18px 24px;
+    -fx-graphic-text-gap: 14px;
+}
+
+.abol-dialog-info > .header-panel,
+.abol-dialog-confirm > .header-panel {
+    -fx-background-color: #F0F6FF;
+    -fx-border-color: transparent transparent #D8E6FB transparent;
+}
+
+.abol-dialog-warning > .header-panel {
+    -fx-background-color: #FFFBEB;
+    -fx-border-color: transparent transparent #FDE68A transparent;
+}
+
+.abol-dialog-error > .header-panel {
+    -fx-background-color: #FEF2F2;
+    -fx-border-color: transparent transparent #FECACA transparent;
+}
+
+.abol-dialog > .header-panel .label {
+    -fx-text-fill: -fx-color-1;
+    -fx-wrap-text: true;
+}
+
+.abol-dialog-icon-badge {
+    -fx-min-width: 40px;
+    -fx-pref-width: 40px;
+    -fx-max-width: 40px;
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-max-height: 40px;
+    -fx-background-radius: 10px;
+    -fx-alignment: CENTER;
+}
+
+.abol-dialog-icon-info,
+.abol-dialog-icon-confirm {
+    -fx-background-color: #DBEAFE;
+}
+
+.abol-dialog-icon-info .ikonli-font-icon,
+.abol-dialog-icon-confirm .ikonli-font-icon {
+    -fx-icon-color: #2563EB;
+}
+
+.abol-dialog-icon-warning {
+    -fx-background-color: #FEF3C7;
+}
+
+.abol-dialog-icon-warning .ikonli-font-icon {
+    -fx-icon-color: #D97706;
+}
+
+.abol-dialog-icon-error {
+    -fx-background-color: #FEE2E2;
+}
+
+.abol-dialog-icon-error .ikonli-font-icon {
+    -fx-icon-color: #DC2626;
+}
+
+.abol-dialog-icon-neutral {
+    -fx-background-color: #E8F0FF;
+}
+
+.abol-dialog-icon-neutral .ikonli-font-icon {
+    -fx-icon-color: -fx-color-1;
+}
+
+.abol-dialog > .content,
+.abol-dialog > .content.label {
+    -fx-background-color: white;
+    -fx-padding: 20px 24px;
+    -fx-text-fill: -fx-color-3;
+}
+
+.abol-dialog .content-text,
+.abol-dialog > .content.label {
+    -fx-line-spacing: 2px;
+    -fx-wrap-text: true;
+}
+
+.abol-dialog > .button-bar {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #E8EDF4 transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+    -fx-padding: 0;
+}
+
+.abol-dialog > .button-bar > .container {
+    -fx-background-color: transparent;
+    -fx-padding: 14px 24px;
+}
+
+.abol-dialog .button-bar .button {
+    -fx-background-color: -fx-control-bg;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10px;
+    -fx-border-color: -fx-control-border;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-text-fill: -fx-color-3;
+    -fx-padding: 8px 18px;
+    -fx-min-height: 40px;
+    -fx-min-width: 92px;
+    -fx-cursor: hand;
+}
+
+.abol-dialog .button-bar .button:hover {
+    -fx-background-color: -fx-color-6;
+    -fx-border-color: -fx-color-2;
+    -fx-text-fill: -fx-color-1;
+}
+
+.abol-dialog .button-bar .button:pressed {
+    -fx-background-color: -fx-color-5;
+    -fx-border-color: -fx-color-2;
+    -fx-text-fill: -fx-color-1;
+}
+
+.abol-dialog .button-bar .button:default {
+    -fx-background-color: -fx-color-2;
+    -fx-border-color: -fx-color-2;
+    -fx-text-fill: white;
+}
+
+.abol-dialog .button-bar .button:default:hover {
+    -fx-background-color: derive(-fx-color-2, -10%);
+    -fx-border-color: derive(-fx-color-2, -10%);
+    -fx-text-fill: white;
+}
+
+.abol-dialog .button-bar .button:default:pressed {
+    -fx-background-color: -fx-color-1;
+    -fx-border-color: -fx-color-1;
+    -fx-text-fill: white;
+}
+
+.abol-dialog .button-bar .button:default .ikonli-font-icon,
+.abol-dialog .button-bar .button:default:hover .ikonli-font-icon,
+.abol-dialog .button-bar .button:default:pressed .ikonli-font-icon {
+    -fx-icon-color: white;
+}
+
+.abol-dialog .button-bar .button.dialog-danger-button,
+.abol-dialog .button-bar .button.dialog-danger-button:default {
+    -fx-background-color: -fx-danger-color;
+    -fx-border-color: -fx-danger-color;
+    -fx-text-fill: white;
+}
+
+.abol-dialog .button-bar .button.dialog-danger-button:hover,
+.abol-dialog .button-bar .button.dialog-danger-button:default:hover {
+    -fx-background-color: #B91C1C;
+    -fx-border-color: #B91C1C;
+    -fx-text-fill: white;
+}
+
+.abol-dialog .button-bar .button.dialog-danger-button:pressed,
+.abol-dialog .button-bar .button.dialog-danger-button:default:pressed {
+    -fx-background-color: #991B1B;
+    -fx-border-color: #991B1B;
+    -fx-text-fill: white;
+}
+
+.abol-dialog .scroll-pane,
+.abol-dialog .scroll-pane > .viewport {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.abol-dialog-scroll {
+    -fx-padding: 0;
+}
+
+.abol-dialog-scroll-label {
+    -fx-text-fill: -fx-color-3;
+}
+
+.combo-editor-prompt {
+    -fx-prompt-text-fill: -fx-control-prompt;
+}
+
+
+/* ============================================
+   20. SHARED CARDS, PROFILE BANNERS & FORM UTILS
+============================================ */
+
+.page-heading {
+    -fx-text-fill: -fx-color-1;
+}
+
+.section-heading {
+    -fx-text-fill: -fx-color-1;
+}
+
+.body-text {
+    -fx-text-fill: -fx-color-4;
+}
+
+.content-card {
+    -fx-padding: 18px;
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-color: #E8EDF4;
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+}
+
+.profile-section-card {
+    -fx-padding: 20px 22px;
+}
+
+.profile-summary-banner {
+    -fx-padding: 20px 24px;
+    -fx-background-color: -fx-color-6;
+    -fx-background-radius: 12px;
+}
+
+.profile-summary-avatar {
+    -fx-min-width: 56px;
+    -fx-pref-width: 56px;
+    -fx-min-height: 56px;
+    -fx-pref-height: 56px;
+    -fx-alignment: CENTER;
+    -fx-background-color: -fx-color-1;
+    -fx-background-radius: 50%;
+    -fx-text-fill: white;
+}
+
+.profile-readonly-field,
+.profile-readonly-field .content {
+    -fx-background-color: -fx-control-bg-hover;
+    -fx-text-fill: -fx-color-4;
+}
+
+.profile-error-label {
+    -fx-text-fill: -fx-danger-color;
+}
+
+.character-counter {
+    -fx-text-fill: -fx-color-4;
+    -fx-padding: 2px 2px 0 0;
+}
+
+.password-toggle-icon {
+    -fx-icon-color: -fx-color-2;
+}
+
+.star-filled {
+    -fx-icon-color: #F59E0B;
+}
+
+.star-empty {
+    -fx-icon-color: #CBD5E1;
+}
+
+.review-slider-section {
+    -fx-spacing: 12px;
+}
+
+.review-average-badge {
+    -fx-alignment: CENTER_RIGHT;
+    -fx-spacing: 8px;
+    -fx-padding: 6px 12px;
+    -fx-background-color: white;
+    -fx-border-color: #E8EDF4;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.review-slider-container {
+    -fx-spacing: 10px;
+}
+
