@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<HBox alignment="CENTER"
+      spacing="20"
+      styleClass="main-container"
+      stylesheets="@../../css/common.css, @../../css/auth/login.css"
+      xmlns="http://javafx.com/javafx/27.0.1.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.abol.fxml.auth.LoginController">
+    <padding>
+        <Insets bottom="20" left="20" right="20" top="20"/>
+    </padding>
+
+    <!-- 1. LEFT IMAGE SLIDER -->
+    <StackPane fx:id="heroPanel"
+               minWidth="400"
+               prefWidth="600"
+               styleClass="left-panel"
+               HBox.hgrow="ALWAYS">
+        <StackPane fx:id="slideBgLayer"
+                   styleClass="slide-background-layer"/>
+        <StackPane mouseTransparent="true"
+                   styleClass="slide-overlay"/>
+        <VBox alignment="BOTTOM_LEFT"
+              maxHeight="Infinity"
+              maxWidth="Infinity"
+              mouseTransparent="true"
+              spacing="15">
+            <padding>
+                <Insets bottom="45" left="45" right="45"/>
+            </padding>
+            <Label fx:id="slideHeading"
+                   styleClass="common-heading-light"
+                   text="Discover Your Potential."
+                   wrapText="true"/>
+            <Label fx:id="slideDescription"
+                   styleClass="common-text-light, slide-description"
+                   text="Explore internship opportunities that match your interests, skills, and ambitions."
+                   wrapText="true"/>
+        </VBox>
+    </StackPane>
+
+    <!-- 2. RIGHT LOGIN PANEL -->
+    <VBox alignment="CENTER"
+          minWidth="400"
+          prefWidth="500"
+          spacing="18"
+          styleClass="right-panel">
+        <VBox fx:id="loginForm"
+              alignment="CENTER"
+              maxWidth="380"
+              spacing="14"
+              VBox.vgrow="ALWAYS">
+
+            <!-- ABOL LOGO -->
+            <HBox alignment="CENTER"
+                  spacing="8"
+                  styleClass="common-logo">
+                <ImageView fx:id="logo"
+                           fitHeight="42"
+                           fitWidth="42"
+                           preserveRatio="true">
+                    <image>
+                        <Image url="@../../images/logo.png"/>
+                    </image>
+                </ImageView>
+                <Label fx:id="logoText"
+                       styleClass="common-logo-text"
+                       text="ABOL"/>
+            </HBox>
+
+            <!-- WELCOME TEXT -->
+            <VBox alignment="CENTER" spacing="6">
+                <Label fx:id="welcomeLabel"
+                       alignment="CENTER"
+                       maxWidth="Infinity"
+                       styleClass="common-heading"
+                       text="Welcome Back"/>
+                <Label fx:id="loginDescription"
+                       alignment="CENTER"
+                       maxWidth="Infinity"
+                       styleClass="common-text"
+                       text="Sign in to continue to your ABOL account."
+                       wrapText="true"/>
+            </VBox>
+
+            <!-- EMAIL FIELD -->
+            <VBox spacing="5" maxWidth="Infinity">
+                <Label fx:id="emailLabel"
+                       maxWidth="Infinity"
+                       styleClass="common-label"
+                       text="Email *"/>
+                <TextField fx:id="emailField"
+                           maxWidth="Infinity"
+                           promptText="Enter your email"
+                           styleClass="common-input"/>
+            </VBox>
+
+            <!-- PASSWORD FIELD -->
+            <VBox spacing="5" maxWidth="Infinity">
+                <Label fx:id="passwordLabel"
+                       maxWidth="Infinity"
+                       styleClass="common-label"
+                       text="Password *"/>
+                <StackPane fx:id="passwordContainer"
+                           maxWidth="Infinity">
+                    <PasswordField fx:id="passwordField"
+                                   maxWidth="Infinity"
+                                   promptText="Enter your password"
+                                   styleClass="common-input"/>
+                    <TextField fx:id="visiblePasswordField"
+                               managed="false"
+                               maxWidth="Infinity"
+                               promptText="Enter your password"
+                               styleClass="common-input"
+                               visible="false"/>
+                    <Button fx:id="passwordToggle"
+                            onAction="#togglePasswordVisibility"
+                            styleClass="password-toggle"
+                            StackPane.alignment="CENTER_RIGHT">
+                        <StackPane.margin>
+                            <Insets right="10"/>
+                        </StackPane.margin>
+                        <graphic>
+                            <FontIcon iconLiteral="fas-eye-slash"
+                                      iconSize="16"
+                                      styleClass="password-toggle-icon"/>
+                        </graphic>
+                    </Button>
+                </StackPane>
+            </VBox>
+
+            <!-- FORGOT PASSWORD -->
+            <HBox alignment="CENTER_RIGHT"
+                  maxWidth="Infinity">
+                <Label fx:id="forgotPasswordLabel"
+                       onMouseClicked="#openForgotPassword"
+                       styleClass="common-link"
+                       text="Forgot password?"/>
+            </HBox>
+
+            <!-- ERROR MESSAGE -->
+            <Label fx:id="errorLabel"
+                   managed="false"
+                   maxWidth="Infinity"
+                   styleClass="error-message"
+                   visible="false"
+                   wrapText="true"/>
+
+            <!-- SIGN IN BUTTON -->
+            <Button fx:id="signInButton"
+                    maxWidth="Infinity"
+                    onAction="#signIn"
+                    styleClass="primary-button"
+                    text="Sign In"/>
+        </VBox>
+
+        <!-- SIGN UP SECTION -->
+        <HBox alignment="TOP_CENTER" spacing="4">
+            <Label fx:id="signupDescription" styleClass="common-text" text="Don't have an account?" />
+            <Label fx:id="signupLink" onMouseClicked="#openSignupChoice" styleClass="common-link" text="Sign up" />
+        </HBox>
+    </VBox>
+</HBox>

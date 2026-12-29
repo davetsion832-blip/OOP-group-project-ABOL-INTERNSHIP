@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<HBox spacing="20"
+      styleClass="organization-signup-page"
+      stylesheets="@../../css/common.css, @../../css/auth/login.css, @../../css/auth/organization-signup.css"
+      xmlns="http://javafx.com/javafx/27.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.abol.fxml.auth.OrganizationSignupController">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- LEFT SLIDESHOW PANEL -->
+    <StackPane fx:id="leftPanel"
+               minWidth="400"
+               prefWidth="600"
+               styleClass="left-panel"
+               HBox.hgrow="ALWAYS">
+        <StackPane fx:id="contentContainer">
+            <StackPane fx:id="backgroundLayer"
+                       maxWidth="Infinity"
+                       maxHeight="Infinity">
+                <StackPane fx:id="slide0"
+                           opacity="1.0"
+                           styleClass="slide-bg, slide-bg-0"/>
+                <StackPane fx:id="slide1"
+                           opacity="0.0"
+                           styleClass="slide-bg, slide-bg-1"/>
+                <StackPane fx:id="slide2"
+                           opacity="0.0"
+                           styleClass="slide-bg, slide-bg-2"/>
+            </StackPane>
+
+            <StackPane mouseTransparent="true"
+                       styleClass="slide-overlay"
+                       maxWidth="Infinity"
+                       maxHeight="Infinity"/>
+
+            <VBox fx:id="slideText"
+                  alignment="BOTTOM_LEFT"
+                  maxWidth="Infinity"
+                  maxHeight="Infinity"
+                  mouseTransparent="true"
+                  spacing="15">
+                <padding>
+                    <Insets bottom="45" left="45" right="45"/>
+                </padding>
+                <Label fx:id="slideHeading"
+                       text="Connect With Future Talent."
+                       wrapText="true"
+                       styleClass="common-heading-light"/>
+                <Label fx:id="slideDescription"
+                       text="Connect with students who are ready to learn, grow, and contribute."
+                       wrapText="true"
+                       styleClass="common-text-light, slide-description"/>
+            </VBox>
+        </StackPane>
+    </StackPane>
+
+    <!-- RIGHT SIGNUP PANEL -->
+    <BorderPane prefWidth="500"
+                minWidth="420"
+                styleClass="organization-signup-right-panel">
+
+        <padding>
+            <Insets top="12" right="24" bottom="12" left="24"/>
+        </padding>
+
+        <!-- BACK LINK -->
+        <top>
+            <HBox alignment="CENTER_LEFT">
+                <Button fx:id="backButton"
+                        text="Back"
+                        graphicTextGap="7"
+                        onAction="#goBack"
+                        styleClass="back-link">
+                    <graphic>
+                        <FontIcon iconLiteral="fas-arrow-left"
+                                  iconSize="13"
+                                  styleClass="back-link-icon"/>
+                    </graphic>
+                    <tooltip>
+                        <Tooltip text="Back to account type"/>
+                    </tooltip>
+                </Button>
+            </HBox>
+        </top>
+
+        <!-- SIGNUP FORM -->
+        <center>
+            <ScrollPane fitToWidth="true"
+                        hbarPolicy="NEVER"
+                        vbarPolicy="AS_NEEDED"
+                        styleClass="organization-signup-scroll"
+                        pannable="true">
+                <content>
+                    <StackPane alignment="TOP_CENTER">
+                        <VBox fx:id="form"
+                              alignment="CENTER"
+                              spacing="14"
+                              maxWidth="380"
+                              styleClass="organization-signup-form">
+                            <padding>
+                                <Insets top="12" right="10" bottom="16" left="4"/>
+                            </padding>
+
+                            <!-- LOGO -->
+                            <HBox alignment="CENTER"
+                                  spacing="8"
+                                  styleClass="common-logo">
+                                <ImageView fitWidth="42"
+                                           fitHeight="42"
+                                           preserveRatio="true">
+                                    <image>
+                                        <Image url="@../../images/logo.png"/>
+                                    </image>
+                                </ImageView>
+                                <Label fx:id="logoText"
+                                       text="ABOL"
+                                       styleClass="common-logo-text"/>
+                            </HBox>
+
+                            <!-- HEADING -->
+                            <VBox alignment="CENTER" spacing="6">
+                                <Label fx:id="heading"
+                                       text="Create Organization Account"
+                                       wrapText="true"
+                                       alignment="CENTER"
+                                       textAlignment="CENTER"
+                                       styleClass="common-heading"/>
+                                <Label fx:id="description"
+                                       text="Join ABOL and connect your organization with future talent."
+                                       wrapText="true"
+                                       alignment="CENTER"
+                                       textAlignment="CENTER"
+                                       styleClass="common-text"/>
+                            </VBox>
+
+                            <!-- ORGANIZATION INFORMATION -->
+                            <VBox spacing="12" maxWidth="Infinity">
+
+                                <!-- ORGANIZATION NAME -->
+                                <VBox spacing="5">
+                                    <Label fx:id="organizationNameLabel"
+                                           text="Organization Name *"
+                                           styleClass="common-label"/>
+                                    <TextField fx:id="organizationNameField"
+                                               promptText="Enter your organization name"
+                                               styleClass="common-input"/>
+                                </VBox>
+
+                                <!-- FIRST & LAST NAME -->
+                                <HBox spacing="12" maxWidth="Infinity">
+                                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                        <Label fx:id="firstNameLabel"
+                                               text="First Name *"
+                                               styleClass="common-label"/>
+                                        <TextField fx:id="firstNameField"
+                                                   promptText="First name"
+                                                   styleClass="common-input"/>
+                                    </VBox>
+                                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                        <Label fx:id="lastNameLabel"
+                                               text="Last Name *"
+                                               styleClass="common-label"/>
+                                        <TextField fx:id="lastNameField"
+                                                   promptText="Last name"
+                                                   styleClass="common-input"/>
+                                    </VBox>
+                                </HBox>
+
+                                <!-- ORGANIZATION EMAIL -->
+                                <VBox spacing="5">
+                                    <Label fx:id="emailLabel"
+                                           text="Organization Email *"
+                                           styleClass="common-label"/>
+                                    <TextField fx:id="emailField"
+                                               promptText="Enter your organization email"
+                                               styleClass="common-input"/>
+                                </VBox>
+
+                                <!-- PHONE NUMBER -->
+                                <VBox spacing="5">
+                                    <Label fx:id="phoneLabel"
+                                           text="Phone Number *"
+                                           styleClass="common-label"/>
+                                    <TextField fx:id="phoneField"
+                                               promptText="Enter your phone number"
+                                               styleClass="common-input"/>
+                                </VBox>
+
+                                <!-- WEBSITE -->
+                                <VBox spacing="5">
+                                    <Label fx:id="websiteLabel"
+                                           text="Website (Optional)"
+                                           styleClass="common-label"/>
+                                    <TextField fx:id="websiteField"
+                                               promptText="https://example.com"
+                                               styleClass="common-input"/>
+                                </VBox>
+
+                                <!-- PASSWORD -->
+                                <VBox spacing="5">
+                                    <Label fx:id="passwordLabel"
+                                           text="Password *"
+                                           styleClass="common-label"/>
+                                    <StackPane>
+                                        <PasswordField fx:id="passwordField"
+                                                       promptText="Create a password"
+                                                       styleClass="common-input"/>
+                                        <TextField fx:id="visiblePasswordField"
+                                                   promptText="Create a password"
+                                                   visible="false"
+                                                   managed="false"
+                                                   styleClass="common-input"/>
+                                        <Button fx:id="passwordToggle"
+                                                onAction="#togglePasswordVisibility"
+                                                styleClass="password-toggle"
+                                                StackPane.alignment="CENTER_RIGHT">
+                                            <StackPane.margin>
+                                                <Insets right="10"/>
+                                            </StackPane.margin>
+                                            <graphic>
+                                                <FontIcon iconLiteral="fas-eye-slash"
+                                                          iconSize="16"
+                                                          styleClass="password-toggle-icon"/>
+                                            </graphic>
+                                        </Button>
+                                    </StackPane>
+                                </VBox>
+
+                                <!-- CONFIRM PASSWORD -->
+                                <VBox spacing="5">
+                                    <Label fx:id="confirmPasswordLabel"
+                                           text="Confirm Password *"
+                                           styleClass="common-label"/>
+                                    <StackPane>
+                                        <PasswordField fx:id="confirmPasswordField"
+                                                       promptText="Confirm your password"
+                                                       styleClass="common-input"/>
+                                        <TextField fx:id="visibleConfirmPasswordField"
+                                                   promptText="Confirm your password"
+                                                   visible="false"
+                                                   managed="false"
+                                                   styleClass="common-input"/>
+                                        <Button fx:id="confirmPasswordToggle"
+                                                onAction="#toggleConfirmPasswordVisibility"
+                                                styleClass="password-toggle"
+                                                StackPane.alignment="CENTER_RIGHT">
+                                            <StackPane.margin>
+                                                <Insets right="10"/>
+                                            </StackPane.margin>
+                                            <graphic>
+                                                <FontIcon iconLiteral="fas-eye-slash"
+                                                          iconSize="16"
+                                                          styleClass="password-toggle-icon"/>
+                                            </graphic>
+                                        </Button>
+                                    </StackPane>
+                                </VBox>
+                            </VBox>
+
+                            <!-- TERMS AND CONDITIONS -->
+                            <CheckBox fx:id="termsCheckBox"
+                                      text="I agree to the Terms and Conditions."
+                                      wrapText="true"
+                                      maxWidth="Infinity"
+                                      alignment="CENTER_LEFT"
+                                      styleClass="common-checkbox"/>
+
+                            <!-- ERROR MESSAGE -->
+                            <Label fx:id="errorLabel"
+                                   wrapText="true"
+                                   maxWidth="Infinity"
+                                   visible="false"
+                                   managed="false"
+                                   styleClass="error-message"/>
+
+                            <!-- CREATE ACCOUNT BUTTON -->
+                            <Button fx:id="createAccountButton"
+                                    text="Create Account"
+                                    maxWidth="Infinity"
+                                    onAction="#createAccount"
+                                    styleClass="primary-button"/>
+                        </VBox>
+                    </StackPane>
+                </content>
+            </ScrollPane>
+        </center>
+
+        <!-- LOGIN LINK -->
+        <bottom>
+            <HBox alignment="CENTER" spacing="4">
+                <padding>
+                    <Insets top="10"/>
+                </padding>
+                <Label fx:id="alreadyAccountText"
+                       text="Already have an account?"
+                       styleClass="common-text"/>
+                <Label fx:id="loginLink"
+                       text="Log in"
+                       onMouseClicked="#openLogin"
+                       styleClass="common-link"/>
+            </HBox>
+        </bottom>
+    </BorderPane>
+</HBox>

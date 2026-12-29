@@ -1,0 +1,498 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane
+    styleClass="student-profile-setup-page"
+    stylesheets="@../../css/common.css, @../../css/auth/student-profile-setup.css"
+    xmlns="http://javafx.com/javafx/27.0.1.1"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.abol.fxml.auth.StudentProfileSetupController">
+
+    <padding>
+        <Insets bottom="24" left="36" right="36" top="24"/>
+    </padding>
+
+    <center>
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    pannable="true"
+                    styleClass="profile-scroll"
+                    vbarPolicy="AS_NEEDED">
+            <content>
+                <StackPane alignment="TOP_CENTER">
+                    <VBox maxWidth="920"
+                          spacing="18"
+                          styleClass="profile-content">
+
+                        <!-- HEADER ROW -->
+                        <HBox alignment="CENTER_LEFT" spacing="16">
+                            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                <Label fx:id="heading"
+                                       styleClass="page-heading"
+                                       text="Complete Your Profile"/>
+                                <Label fx:id="description"
+                                       styleClass="body-text"
+                                       text="Tell us more about yourself and help organizations discover your potential."
+                                       wrapText="true"/>
+                            </VBox>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="backToLoginButton"
+                                    graphicTextGap="7"
+                                    onAction="#backToLogin"
+                                    styleClass="back-link"
+                                    text="Back to Login">
+                                <graphic>
+                                    <FontIcon iconLiteral="fas-arrow-left"
+                                              iconSize="13"
+                                              styleClass="back-link-icon"/>
+                                </graphic>
+                            </Button>
+                        </HBox>
+
+                        <!-- SUMMARY BANNER (matches StudentProfileController) -->
+                        <HBox alignment="CENTER_LEFT"
+                              spacing="16"
+                              styleClass="profile-summary-banner">
+                            <Label fx:id="bannerAvatar"
+                                   styleClass="profile-summary-avatar"
+                                   text="ST"/>
+                            <VBox spacing="3" HBox.hgrow="ALWAYS">
+                                <Label fx:id="bannerName"
+                                       styleClass="section-heading"
+                                       text="Student"/>
+                                <Label fx:id="bannerSubtitle"
+                                       styleClass="body-text"
+                                       text="Complete your details to get started."
+                                       wrapText="true"/>
+                            </VBox>
+                        </HBox>
+
+                        <!-- ERROR MESSAGE -->
+                        <Label fx:id="errorLabel"
+                               managed="false"
+                               maxWidth="Infinity"
+                               styleClass="error-message"
+                               visible="false"
+                               wrapText="true"/>
+
+                        <!-- 1. PROFILE DETAILS -->
+                        <VBox spacing="14" styleClass="content-card, profile-section-card">
+                            <VBox spacing="2">
+                                <Label fx:id="profileDetailsTitle"
+                                       styleClass="section-heading"
+                                       text="Profile Details"/>
+                                <Label fx:id="profileDetailsSubtitle"
+                                       styleClass="body-text"
+                                       text="Core identity and professional description visible to organizations."/>
+                            </VBox>
+
+                            <GridPane hgap="16" vgap="12">
+                                <columnConstraints>
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                                </columnConstraints>
+
+                                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <Label fx:id="fullNameLabel"
+                                           styleClass="common-label"
+                                           text="Full Name *"/>
+                                    <TextField fx:id="fullNameField"
+                                               maxWidth="Infinity"
+                                               promptText="Enter your full name"
+                                               styleClass="common-input"/>
+                                </VBox>
+
+                                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <Label fx:id="headlineLabel"
+                                           styleClass="common-label"
+                                           text="Professional Headline *"/>
+                                    <TextField fx:id="headlineField"
+                                               maxWidth="Infinity"
+                                               promptText="Enter your professional headline"
+                                               styleClass="common-input"/>
+                                </VBox>
+
+                                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                    <Label fx:id="emailLabel"
+                                           styleClass="common-label"
+                                           text="Email Address"/>
+                                    <TextField fx:id="emailField"
+                                               editable="false"
+                                               maxWidth="Infinity"
+                                               promptText="Email"
+                                               styleClass="common-input, profile-readonly-field"/>
+                                </VBox>
+                            </GridPane>
+
+                            <VBox spacing="5">
+                                <Label fx:id="biographyLabel"
+                                       styleClass="common-label"
+                                       text="Biography"/>
+                                <TextArea fx:id="biographyField"
+                                          maxWidth="Infinity"
+                                          prefRowCount="4"
+                                          promptText="Tell organizations about yourself..."
+                                          styleClass="common-text-area"
+                                          wrapText="true"/>
+                                <HBox alignment="CENTER_RIGHT">
+                                    <Label fx:id="biographyCounter"
+                                           styleClass="character-counter"
+                                           text="0 / 500"/>
+                                </HBox>
+                            </VBox>
+                        </VBox>
+
+                        <!-- 2. SKILLS AND LANGUAGES -->
+                        <VBox spacing="14" styleClass="content-card, profile-section-card">
+                            <VBox spacing="2">
+                                <Label fx:id="skillsSectionTitle"
+                                       styleClass="section-heading"
+                                       text="Skills And Languages"/>
+                                <Label fx:id="skillsSectionSubtitle"
+                                       styleClass="body-text"
+                                       text="Highlight your technical capabilities and spoken languages."/>
+                            </VBox>
+
+                            <GridPane hgap="16" vgap="12">
+                                <columnConstraints>
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                                </columnConstraints>
+
+                                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <Label fx:id="skillsLabel"
+                                           styleClass="common-label"
+                                           text="Skills"/>
+                                    <TextField fx:id="skillsField"
+                                               maxWidth="Infinity"
+                                               promptText="Example: Java, Python, JavaFX, Communication"
+                                               styleClass="common-input"/>
+                                </VBox>
+
+                                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <Label fx:id="languagesLabel"
+                                           styleClass="common-label"
+                                           text="Languages"/>
+                                    <TextField fx:id="languagesField"
+                                               maxWidth="Infinity"
+                                               promptText="Example: English, Amharic, Afaan Oromo"
+                                               styleClass="common-input"/>
+                                </VBox>
+                            </GridPane>
+                        </VBox>
+
+                        <!-- 3. EDUCATION AND BACKGROUND -->
+                        <VBox spacing="14" styleClass="content-card, profile-section-card">
+                            <VBox spacing="2">
+                                <Label fx:id="educationSectionTitle"
+                                       styleClass="section-heading"
+                                       text="Education And Background"/>
+                                <Label fx:id="educationSectionSubtitle"
+                                       styleClass="body-text"
+                                       text="Your academic institution, field of study, and graduation timeline."/>
+                            </VBox>
+
+                            <GridPane hgap="16" vgap="12">
+                                <columnConstraints>
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                                </columnConstraints>
+
+                                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <Label fx:id="universityLabel"
+                                           styleClass="common-label"
+                                           text="University *"/>
+                                    <ComboBox fx:id="universityComboBox"
+                                              editable="true"
+                                              maxWidth="Infinity"
+                                              promptText="Select or enter your university"
+                                              styleClass="common-combo"/>
+                                </VBox>
+
+                                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <Label fx:id="fieldOfStudyLabel"
+                                           styleClass="common-label"
+                                           text="Field Of Study *"/>
+                                    <ComboBox fx:id="fieldOfStudyComboBox"
+                                              editable="true"
+                                              maxWidth="Infinity"
+                                              promptText="Select or enter your field of study"
+                                              styleClass="common-combo"/>
+                                </VBox>
+
+                                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                    <Label fx:id="academicYearLabel"
+                                           styleClass="common-label"
+                                           text="Academic Year *"/>
+                                    <ComboBox fx:id="academicYearComboBox"
+                                              maxWidth="Infinity"
+                                              promptText="Select your academic year"
+                                              styleClass="common-combo"/>
+                                </VBox>
+
+                                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                    <Label fx:id="graduationYearLabel"
+                                           styleClass="common-label"
+                                           text="Expected Graduation Year"/>
+                                    <TextField fx:id="graduationYearField"
+                                               maxWidth="Infinity"
+                                               promptText="Example: 2028"
+                                               styleClass="common-input"/>
+                                </VBox>
+                            </GridPane>
+                        </VBox>
+
+                        <!-- 4. EXPERIENCE AND PROJECTS -->
+                        <VBox spacing="14" styleClass="content-card, profile-section-card">
+                            <VBox spacing="2">
+                                <Label fx:id="experienceSectionTitle"
+                                       styleClass="section-heading"
+                                       text="Experience And Projects"/>
+                                <Label fx:id="experienceSectionSubtitle"
+                                       styleClass="body-text"
+                                       text="Showcase past internships, personal projects, and key achievements."/>
+                            </VBox>
+
+                            <VBox spacing="5">
+                                <Label fx:id="experienceLabel"
+                                       styleClass="common-label"
+                                       text="Experience, Projects And Achievements"/>
+                                <TextArea fx:id="experienceField"
+                                          maxWidth="Infinity"
+                                          prefRowCount="4"
+                                          promptText="Describe your previous experience, projects, or achievements..."
+                                          styleClass="common-text-area"
+                                          wrapText="true"/>
+                            </VBox>
+                        </VBox>
+
+                        <!-- 5. PRIVATE INFORMATION -->
+                        <VBox spacing="14" styleClass="content-card, profile-section-card">
+                            <VBox spacing="2">
+                                <Label fx:id="privateInfoSectionTitle"
+                                       styleClass="section-heading"
+                                       text="Private Information"/>
+                                <Label fx:id="privateInfoSectionSubtitle"
+                                       styleClass="body-text"
+                                       text="Contact details and personal background kept secure."/>
+                            </VBox>
+
+                            <GridPane hgap="16" vgap="12">
+                                <columnConstraints>
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                                </columnConstraints>
+
+                                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <Label fx:id="dateOfBirthLabel"
+                                           styleClass="common-label"
+                                           text="Date Of Birth"/>
+                                    <DatePicker fx:id="dateOfBirthPicker"
+                                                maxWidth="Infinity"
+                                                promptText="Select date of birth"
+                                                styleClass="profile-date-picker"/>
+                                </VBox>
+
+                                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <Label fx:id="phoneLabel"
+                                           styleClass="common-label"
+                                           text="Phone Number"/>
+                                    <TextField fx:id="phoneField"
+                                               maxWidth="Infinity"
+                                               promptText="Enter your phone number"
+                                               styleClass="common-input"/>
+                                </VBox>
+
+                                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                    <Label fx:id="addressLabel"
+                                           styleClass="common-label"
+                                           text="Address"/>
+                                    <TextField fx:id="addressField"
+                                               maxWidth="Infinity"
+                                               promptText="Enter your address"
+                                               styleClass="common-input"/>
+                                </VBox>
+                            </GridPane>
+                        </VBox>
+
+                        <!-- 6. AVAILABILITY -->
+                        <VBox spacing="14" styleClass="content-card, profile-section-card">
+                            <VBox spacing="2">
+                                <Label fx:id="availabilitySectionTitle"
+                                       styleClass="section-heading"
+                                       text="Availability"/>
+                                <Label fx:id="availabilitySectionSubtitle"
+                                       styleClass="body-text"
+                                       text="Let organizations know when and how much you can contribute."/>
+                            </VBox>
+
+                            <GridPane hgap="16" vgap="12">
+                                <columnConstraints>
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                                </columnConstraints>
+
+                                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <Label fx:id="availabilityLabel"
+                                           styleClass="common-label"
+                                           text="Availability Status"/>
+                                    <ComboBox fx:id="availabilityComboBox"
+                                              maxWidth="Infinity"
+                                              promptText="Select your availability"
+                                              styleClass="common-combo"/>
+                                </VBox>
+
+                                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <Label fx:id="hoursPerWeekLabel"
+                                           styleClass="common-label"
+                                           text="Hours Per Week"/>
+                                    <TextField fx:id="hoursPerWeekField"
+                                               maxWidth="Infinity"
+                                               promptText="Example: 20"
+                                               styleClass="common-input"/>
+                                </VBox>
+                            </GridPane>
+                        </VBox>
+
+                        <!-- 6B. INTERNSHIP PREFERENCES -->
+                        <VBox spacing="14" styleClass="content-card, profile-section-card">
+                            <VBox spacing="2">
+                                <Label fx:id="preferencesSectionTitle"
+                                       styleClass="section-heading"
+                                       text="Internship Preferences"/>
+                                <Label fx:id="preferencesSectionSubtitle"
+                                       styleClass="body-text"
+                                       text="Help us match you with internships that fit your goals."/>
+                            </VBox>
+
+                            <GridPane hgap="16" vgap="12">
+                                <columnConstraints>
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                                </columnConstraints>
+
+                                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <Label fx:id="preferredLocationLabel"
+                                           styleClass="common-label"
+                                           text="Preferred Location"/>
+                                    <ComboBox fx:id="preferredLocationComboBox"
+                                              editable="true"
+                                              maxWidth="Infinity"
+                                              promptText="Select or enter preferred city"
+                                              styleClass="common-combo"/>
+                                </VBox>
+
+                                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <Label fx:id="preferredWorkModeLabel"
+                                           styleClass="common-label"
+                                           text="Preferred Work Arrangement"/>
+                                    <ComboBox fx:id="preferredWorkModeComboBox"
+                                              maxWidth="Infinity"
+                                              promptText="Select preferred work mode"
+                                              styleClass="common-combo"/>
+                                </VBox>
+
+                                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                    <Label fx:id="preferredCompensationLabel"
+                                           styleClass="common-label"
+                                           text="Preferred Compensation"/>
+                                    <ComboBox fx:id="preferredCompensationComboBox"
+                                              maxWidth="Infinity"
+                                              promptText="Select preferred compensation"
+                                              styleClass="common-combo"/>
+                                </VBox>
+
+                                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                    <Label fx:id="preferredTimeCommitmentLabel"
+                                           styleClass="common-label"
+                                           text="Preferred Time Commitment"/>
+                                    <ComboBox fx:id="preferredTimeCommitmentComboBox"
+                                              maxWidth="Infinity"
+                                              promptText="Select time commitment"
+                                              styleClass="common-combo"/>
+                                </VBox>
+
+                                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                    <Label fx:id="experienceLevelLabel"
+                                           styleClass="common-label"
+                                           text="Experience Level"/>
+                                    <ComboBox fx:id="experienceLevelComboBox"
+                                              maxWidth="Infinity"
+                                              promptText="Select your experience level"
+                                              styleClass="common-combo"/>
+                                </VBox>
+                            </GridPane>
+                        </VBox>
+
+                        <!-- 7. PORTFOLIO AND SOCIAL LINKS -->
+                        <VBox spacing="14" styleClass="content-card, profile-section-card">
+                            <VBox spacing="2">
+                                <Label fx:id="portfolioSectionTitle"
+                                       styleClass="section-heading"
+                                       text="Portfolio And Social Links"/>
+                                <Label fx:id="portfolioSectionSubtitle"
+                                       styleClass="body-text"
+                                       text="Provide external links to your portfolio, GitHub, or LinkedIn profile."/>
+                            </VBox>
+
+                            <GridPane hgap="16" vgap="12">
+                                <columnConstraints>
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                                </columnConstraints>
+
+                                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <Label fx:id="portfolioLabel"
+                                           styleClass="common-label"
+                                           text="Portfolio URL"/>
+                                    <TextField fx:id="portfolioField"
+                                               maxWidth="Infinity"
+                                               promptText="https://yourportfolio.com"
+                                               styleClass="common-input"/>
+                                </VBox>
+
+                                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <Label fx:id="linkedInLabel"
+                                           styleClass="common-label"
+                                           text="LinkedIn URL"/>
+                                    <TextField fx:id="linkedInField"
+                                               maxWidth="Infinity"
+                                               promptText="https://linkedin.com/in/..."
+                                               styleClass="common-input"/>
+                                </VBox>
+                            </GridPane>
+                        </VBox>
+
+                        <!-- ACTIONS -->
+                        <HBox alignment="CENTER_RIGHT"
+                              spacing="12"
+                              styleClass="profile-actions">
+                            <Button fx:id="saveProfileButton"
+                                    minWidth="180"
+                                    onAction="#saveProfile"
+                                    styleClass="primary-button"
+                                    text="Save Profile"/>
+                        </HBox>
+
+                    </VBox>
+                </StackPane>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

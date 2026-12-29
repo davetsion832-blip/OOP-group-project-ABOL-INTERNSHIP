@@ -1,0 +1,42 @@
+/* =====================================
+   MAIN PAGE
+===================================== */
+
+.organization-signup-page {
+    -fx-background-color: white;
+}
+
+
+/* =====================================
+   RIGHT PANEL
+===================================== */
+
+.organization-signup-right-panel {
+    -fx-background-color: white;
+}
+
+
+/* =====================================
+   FORM CONTAINER
+===================================== */
+
+.organization-signup-form {
+    -fx-background-color: transparent;
+}
+
+
+/* =====================================
+   SCROLL PANE
+===================================== */
+
+.organization-signup-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.organization-signup-scroll > .viewport {
+    -fx-background-color: transparent;
+}

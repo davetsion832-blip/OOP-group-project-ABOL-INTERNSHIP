@@ -1,0 +1,84 @@
+/* =================================
+   LEFT PANEL
+================================= */
+
+.left-panel {
+    -fx-background-radius: 20px;
+    -fx-border-radius: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(20, 45, 78, 0.12), 12, 0.2, 0, 0);
+}
+
+
+/* =================================
+   SLIDER BACKGROUND
+================================= */
+
+.slide-background-layer {
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+    -fx-background-size: cover;
+}
+
+.slide-bg {
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center;
+    -fx-background-size: cover;
+}
+
+.slide-bg-0 {
+    -fx-background-image: url("../../images/slide1.png");
+}
+
+.slide-bg-1 {
+    -fx-background-image: url("../../images/slide2.png");
+}
+
+.slide-bg-2 {
+    -fx-background-image: url("../../images/slide3.png");
+}
+
+
+/* =================================
+   DARK OVERLAY
+================================= */
+
+.slide-overlay {
+    -fx-background-color: rgba(0, 0, 0, 0.527);
+}
+
+
+/* =================================
+   SLIDE DESCRIPTION
+================================= */
+
+.slide-description {
+    -fx-line-spacing: 5px;
+}
+
+
+/* =================================
+   MAIN CONTAINER
+================================= */
+
+.main-container {
+    -fx-background-color: white;
+    -fx-spacing: 20px;
+}
+
+
+/* =================================
+   RIGHT LOGIN PANEL
+================================= */
+
+.right-panel {
+    -fx-background-color: white;
+}
+
+
+/* =================================
+   LOGIN DESCRIPTION SPACING
+================================= */
+
+.right-panel .common-text {
+    -fx-padding: 0 0 18px 0;
+}

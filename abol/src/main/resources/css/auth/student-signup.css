@@ -1,0 +1,42 @@
+/* =====================================
+   MAIN PAGE
+===================================== */
+
+.student-signup-page {
+    -fx-background-color: white;
+}
+
+
+/* =====================================
+   RIGHT PANEL
+===================================== */
+
+.student-signup-right-panel {
+    -fx-background-color: white;
+}
+
+
+/* =====================================
+   FORM CONTAINER
+===================================== */
+
+.student-signup-form {
+    -fx-background-color: transparent;
+}
+
+
+/* =====================================
+   SCROLL PANE
+===================================== */
+
+.student-signup-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.student-signup-scroll > .viewport {
+    -fx-background-color: transparent;
+}

@@ -1,0 +1,66 @@
+/* =================================
+   SIGNUP CHOICE PAGE
+================================= */
+
+.signup-choice-page {
+    -fx-background-color: #F8FAFC;
+}
+
+
+/* =================================
+   ACCOUNT OPTION CARDS
+================================= */
+
+.account-option-card {
+    -fx-background-color: white;
+    -fx-border-color: #E8EDF4;
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-padding: 20px;
+    -fx-cursor: hand;
+}
+
+.account-option-card:hover {
+    -fx-border-color: -fx-color-2;
+    -fx-effect: dropshadow(gaussian, rgba(20, 45, 78, 0.12), 12, 0.2, 0, 0);
+}
+
+
+/* =================================
+   ICONS
+================================= */
+
+.account-icon-box {
+    -fx-background-color: -fx-color-6;
+    -fx-background-radius: 10px;
+}
+
+.account-student-icon,
+.account-organization-icon {
+    -fx-icon-color: -fx-color-2;
+}
+
+
+/* =================================
+   ACCOUNT CARD PRESSED STATE
+================================= */
+
+.account-option-card:pressed {
+    -fx-border-color: -fx-color-1;
+    -fx-background-color: -fx-color-1;
+}
+
+.account-option-card:pressed .account-icon-box {
+    -fx-background-color: white;
+}
+
+.account-option-card:pressed .account-student-icon,
+.account-option-card:pressed .account-organization-icon {
+    -fx-icon-color: -fx-color-1;
+}
+
+.account-option-card:pressed .account-card-title,
+.account-option-card:pressed .account-card-description {
+    -fx-text-fill: white;
+}

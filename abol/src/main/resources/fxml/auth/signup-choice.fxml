@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<BorderPane
+    styleClass="signup-choice-page"
+    stylesheets="@../../css/common.css, @../../css/auth/signup-choice.css"
+    xmlns="http://javafx.com/javafx/27.0.1"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.abol.fxml.auth.SignupChoiceController">
+
+    <padding>
+        <Insets top="24" right="32" bottom="24" left="32"/>
+    </padding>
+
+    <!-- BACK LINK -->
+    <top>
+        <HBox alignment="CENTER_LEFT">
+            <Button fx:id="backButton"
+                    text="Back to Login"
+                    graphicTextGap="7"
+                    onAction="#openLogin"
+                    styleClass="back-link">
+                <graphic>
+                    <FontIcon iconLiteral="fas-arrow-left"
+                              iconSize="13"
+                              styleClass="back-link-icon"/>
+                </graphic>
+                <tooltip>
+                    <Tooltip text="Back to login"/>
+                </tooltip>
+            </Button>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" spacing="18">
+            <padding>
+                <Insets top="16" right="20" bottom="24" left="20"/>
+            </padding>
+
+            <!-- LOGO -->
+            <HBox alignment="CENTER"
+                  spacing="8"
+                  styleClass="common-logo">
+                <ImageView fitWidth="42"
+                           fitHeight="42"
+                           preserveRatio="true">
+                    <image>
+                        <Image url="@../../images/logo.png"/>
+                    </image>
+                </ImageView>
+                <Label fx:id="logoText"
+                       text="ABOL"
+                       styleClass="common-logo-text"/>
+            </HBox>
+
+            <!-- PAGE HEADING -->
+            <VBox alignment="CENTER" spacing="6">
+                <Label fx:id="heading"
+                       text="Welcome to ABOL"
+                       styleClass="common-heading"/>
+                <Label fx:id="description"
+                       text="Which describes you best?"
+                       styleClass="common-text"/>
+            </VBox>
+
+            <!-- ACCOUNT CARDS -->
+            <HBox alignment="CENTER" spacing="24">
+
+                <!-- STUDENT CARD -->
+                <VBox fx:id="studentCard"
+                      alignment="CENTER"
+                      spacing="12"
+                      prefWidth="290"
+                      prefHeight="330"
+                      maxWidth="290"
+                      maxHeight="330"
+                      styleClass="account-option-card"
+                      onMousePressed="#studentCardPressed"
+                      onMouseReleased="#studentCardReleased"
+                      onMouseExited="#studentCardExited"
+                      onMouseClicked="#openStudentSignup">
+                    <StackPane prefWidth="246"
+                               prefHeight="210"
+                               maxWidth="246"
+                               maxHeight="210"
+                               styleClass="account-icon-box">
+                        <FontIcon iconLiteral="fas-graduation-cap"
+                                  iconSize="68"
+                                  styleClass="account-student-icon"/>
+                    </StackPane>
+                    <Label fx:id="studentTitle"
+                           text="Student"
+                           styleClass="account-card-title, common-heading"/>
+                    <Label fx:id="studentDescription"
+                           text="Find internships and grow your career."
+                           wrapText="true"
+                           textAlignment="CENTER"
+                           styleClass="account-card-description, common-text"/>
+                </VBox>
+
+                <!-- ORGANIZATION CARD -->
+                <VBox fx:id="organizationCard"
+                      alignment="CENTER"
+                      spacing="12"
+                      prefWidth="290"
+                      prefHeight="330"
+                      maxWidth="290"
+                      maxHeight="330"
+                      styleClass="account-option-card"
+                      onMousePressed="#organizationCardPressed"
+                      onMouseReleased="#organizationCardReleased"
+                      onMouseExited="#organizationCardExited"
+                      onMouseClicked="#openOrganizationSignup">
+                    <StackPane prefWidth="246"
+                               prefHeight="210"
+                               maxWidth="246"
+                               maxHeight="210"
+                               styleClass="account-icon-box">
+                        <FontIcon iconLiteral="fas-building"
+                                  iconSize="68"
+                                  styleClass="account-organization-icon"/>
+                    </StackPane>
+                    <Label fx:id="organizationTitle"
+                           text="Organization"
+                           styleClass="account-card-title, common-heading"/>
+                    <Label fx:id="organizationDescription"
+                           text="Post opportunities and reach talent."
+                           wrapText="true"
+                           textAlignment="CENTER"
+                           styleClass="account-card-description, common-text"/>
+                </VBox>
+
+            </HBox>
+
+            <!-- LOGIN LINK -->
+            <HBox alignment="CENTER" spacing="4">
+                <Label fx:id="alreadyAccountText"
+                       text="Already have an account?"
+                       styleClass="common-text"/>
+                <Label fx:id="loginText"
+                       text="Log in"
+                       styleClass="common-link"
+                       onMouseClicked="#openLogin"/>
+            </HBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

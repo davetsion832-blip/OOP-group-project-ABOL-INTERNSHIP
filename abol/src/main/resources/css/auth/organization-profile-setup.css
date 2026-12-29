@@ -1,0 +1,40 @@
+/* ============================================
+   ABOL - ORGANIZATION PROFILE SETUP
+   Shared card, banner, input, button, and
+   scrollbar styles come from common.css.
+============================================ */
+
+.organization-profile-setup-page {
+    -fx-background-color: #F8FAFC;
+}
+
+.profile-header {
+    -fx-padding: 0 0 12px 0;
+}
+
+.profile-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.profile-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.profile-scroll > .corner {
+    -fx-background-color: transparent;
+}
+
+.profile-content {
+    -fx-background-color: transparent;
+    -fx-padding: 4px 12px 24px 4px;
+}
+
+.profile-actions {
+    -fx-padding: 6px 0 10px 0;
+}
